@@ -6,6 +6,8 @@ Try a ripple, drag a bottom sheet, or see how a submit button changes while a re
 
 [**Try MicroMax**](https://micromax.vercel.app/) · [GitHub Pages mirror](https://vinita-byte.github.io/Micromax/) · [Browse prompts](library.json) · [Run locally](#run-locally)
 
+[**Download the six-minute video demo**](https://raw.githubusercontent.com/vinita-byte/Micromax/main/docs/MicroMax-Demo.mp4) (MP4, 1080p, 86 MB) · Follow a heart animation from the gallery to a recipe card, then test failed saves, keyboard controls, and reduced motion.
+
 ![MicroMax gallery showing a heart burst, ripple effect and press-down button, with color, bookmark and copy controls](docs/micromax-gallery.png)
 
 ## From a demo to your own UI
