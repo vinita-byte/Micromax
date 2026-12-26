@@ -630,6 +630,18 @@ footer .wrap {
   padding: 36px 0;
   font-size: 14px;
 }
+footer .credit {
+  text-align: center;
+  line-height: 1.6;
+}
+footer .credit a {
+  display: inline;
+  font-weight: 650;
+  text-underline-offset: 3px;
+}
+footer .credit a:hover {
+  text-decoration: underline;
+}
 footer nav {
   gap: 25px;
   color: var(--sub);

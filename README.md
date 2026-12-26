@@ -95,4 +95,4 @@ The build publishes `sitemap.xml`, `robots.txt`, `llms.txt`, and `LLMs.txt`. Sea
 
 ## Credits
 
-Created by **What the Web**. Icons by [Lucide](https://lucide.dev/). Inter and Manrope are served locally through [Fontsource](https://fontsource.org/).
+Built by **[Vinita Mathreja · What the Web](https://whattheweb.co.in/)**. Icons by [Lucide](https://lucide.dev/). Inter and Manrope are served locally through [Fontsource](https://fontsource.org/).

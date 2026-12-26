@@ -1,9 +1,11 @@
 import { readFileSync } from 'node:fs'
 import * as icons from 'lucide'
+import pkg from './package.json' with { type: 'json' }
 import library from './library.json' with { type: 'json' }
 import { icon as i } from './public/icons.js'
 import { wave } from './wave.js'
 
+const author = { '@type': 'Person', ...pkg.author }
 const esc = (s) =>
   s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 const slug = (s) =>
@@ -123,6 +125,7 @@ function page(url, path, category, detail, saved) {
     '@context': 'https://schema.org',
     '@type': detail ? 'WebPage' : 'CollectionPage',
     name: title,
+    author,
     url: url + path,
     description: desc,
     mainEntity: detail
@@ -138,7 +141,7 @@ function page(url, path, category, detail, saved) {
         },
   }
   return `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
- <title>${esc(title)}${path === '/' ? ' Library & Coding Prompts' : ''} | MicroMax</title><meta name="description" content="${esc(desc)}"><meta name="robots" content="${saved ? 'noindex' : 'index, follow, max-snippet:-1'}">
+ <title>${esc(title)}${path === '/' ? ' Library & Coding Prompts' : ''} | MicroMax</title><meta name="author" content="${esc(author.name)}"><meta name="description" content="${esc(desc)}"><meta name="robots" content="${saved ? 'noindex' : 'index, follow, max-snippet:-1'}">
  <link rel="canonical" href="${url + path}"><meta property="og:title" content="${esc(title)} | MicroMax"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url + path}"><meta property="og:type" content="website">
  <link rel="icon" href="/logo.svg"><link rel="preload" href="/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/demo.css">
  <script type="application/ld+json">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script>
@@ -172,7 +175,7 @@ function page(url, path, category, detail, saved) {
      : '<div class="empty" hidden><h2></h2><p></p><a href="/">Browse library</a></div>'
  }
  </main>
- <footer><div class="wrap"><strong>Created by What the Web</strong><nav><button data-info="privacy">Privacy policy</button><button data-info="cookies">Cookie policy & consent</button><button data-info="terms">Terms & conditions</button><a href="/sitemap.xml">Sitemap</a></nav></div></footer>
+ <footer><div class="wrap"><span class="credit">Built by <a href="${author.url}" rel="author">${esc(author.name)} · What the Web</a></span><nav><button data-info="privacy">Privacy policy</button><button data-info="cookies">Cookie policy & consent</button><button data-info="terms">Terms & conditions</button><a href="/sitemap.xml">Sitemap</a></nav></div></footer>
  <dialog id="info" aria-labelledby="info-title"></dialog><div id="status" role="status" hidden></div>
  </body></html>`
 }
@@ -192,7 +195,7 @@ export function render(url, path) {
       plain,
       '# MicroMax\n\n> ' +
         intro +
-        ' Created by What the Web.\n\n[Library](' +
+        ` Built by ${author.name} · What the Web (${author.url}).\n\n[Library](` +
         url +
         '/)\n' +
         categories

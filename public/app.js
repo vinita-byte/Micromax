@@ -267,7 +267,7 @@ const pages = {
   ],
   privacy: [
     'Privacy policy',
-    'MicroMax by What the Web runs searches, bookmarks, prompt edits and examples in your browser. It does not send your entries or selected files to us. Use sample information in the demos.',
+    'Vinita Mathreja built MicroMax. The app runs searches, bookmarks, prompt edits and examples in your browser. It does not send your entries or selected files to us. Use sample information in the demos.',
     'No advertising or analytics trackers are included. The hosting provider may process standard request data, including your IP address, to deliver and protect the site.',
     'A custom color may appear in page URLs as a hex value when you follow a library link. The site stores requested settings and bookmarks on this device. You can remove bookmarks individually or clear site data in your browser. Cookie settings control optional color storage.',
   ],

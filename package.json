@@ -9,7 +9,10 @@
     "build": "node build.js"
   },
   "keywords": [],
-  "author": "",
+  "author": {
+    "name": "Vinita Mathreja",
+    "url": "https://whattheweb.co.in/"
+  },
   "type": "module",
   "dependencies": {
     "@fontsource-variable/inter": "^6.0.0",

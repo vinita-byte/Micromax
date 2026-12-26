@@ -69,6 +69,13 @@ test('Pages build serves all links from a repository subpath', async (t) => {
     for (const match of src.matchAll(/(?:href|src)="(\/[^"]*)"/g)) fileFor(match[1])
     const data = JSON.parse(src.split('application/ld+json">')[1].split('</script>')[0])
     assert.equal(data.url, url)
+    assert.deepEqual(data.author, {
+      '@type': 'Person',
+      name: 'Vinita Mathreja',
+      url: 'https://whattheweb.co.in/',
+    })
+    assert.ok(src.includes('<meta name="author" content="Vinita Mathreja">'))
+    assert.ok(src.includes('Built by <a href="https://whattheweb.co.in/" rel="author">Vinita Mathreja'))
   }
   assert.ok(readFileSync(output + '/robots.txt', 'utf8').includes('Sitemap: ' + base + '/sitemap.xml'))
   for (const item of readFileSync(output + '/llms.txt', 'utf8').matchAll(/\]\((https:\/\/[^)]+)\)/g)) {
