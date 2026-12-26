@@ -1,44 +1,94 @@
 # MicroMax
 
-A searchable collection of 155 interactive examples from What the Web. Each card has its original prompt, an editor, a copy action, a color override and a bookmark. Each title opens an indexable detail page with usage and Figma notes.
+**155 interactive UI examples across 10 categories, each with an editable prompt for your coding agent.**
 
-## Run
+Try a ripple, drag a bottom sheet, or see how a submit button changes while a request is in progress. Choose your accent color, adjust the prompt to fit your project, and copy it into your coding agent.
 
-Use Node.js 22.12+ or Node.js 24 and npm.
+[Browse the prompt library](library.json) · [Run locally](#run-locally) · [Deploy to GitHub Pages](#deploy-to-github-pages)
+
+![MicroMax gallery showing a heart burst, ripple effect and press-down button, with color, bookmark and copy controls](docs/micromax-gallery.png)
+
+## From a demo to your own UI
+
+1. Press **/** to search by name, number, or prompt text. Use **All categories** to narrow the library.
+2. Try the interaction in its card. Select its title for a larger demo, suggested use cases, and Figma notes.
+3. Open **Colors** to try an accent across the gallery. Use **View prompt → Color** to change one demo. The prompt includes your chosen hex value.
+4. Edit the prompt to specify your component, framework, and accessibility requirements. Select **Copy prompt** and paste it into your coding agent.
+5. Bookmark examples to find them again under **Saved** in the same browser.
+
+### Example prompt for a ripple button
+
+> Add a ripple to the primary button in my checkout form. Start it at the exact click or touch point, expand it to cover the button, and fade it out over 400 ms. For keyboard activation, start at the center. Use #7651FF as the accent color. Keep the existing focus ring and submit behavior. When reduced motion is enabled, use a brief color change instead.
+
+## Explore the library
+
+| Numbers | Category | Examples |
+| --- | --- | --- |
+| 001–020 | Buttons, toggles and actions | Heart burst, elastic toggle, hold to confirm |
+| 021–040 | Scrolling, overscroll and navigation | Pull to refresh, reading progress, tab indicator |
+| 041–056 | Gestures, drag and drop | Swipe to archive, reorder, pinch to zoom |
+| 057–074 | Forms, inputs and validation | Floating label, password meter, one-time code |
+| 075–092 | Loading, progress and system status | Skeleton shimmer, typing dots, sync status |
+| 093–106 | Hover, cursor and pointer states | Spotlight glow, delayed tooltip, resize handle |
+| 107–120 | Modals, cards, accordions and transitions | Card flip, drawer, command palette |
+| 121–132 | Delight, milestones and gamification | Confetti, streak flame, goal ring |
+| 133–144 | Haptics, sound and multimodal feedback | Tap feedback, notification chime, directional cue |
+| 145–155 | Data visualization, media and real-time feeds | Chart crosshair, playhead, presence avatars |
+
+## Run locally
+
+Use Node.js 22.12 or newer and npm. The GitHub Actions workflow runs on Node.js 24.
 
 ```sh
+git clone https://github.com/vinita-byte/Micromax.git
+cd Micromax
 npm ci
 npm test
 npm start
 ```
 
-The server listens on port 3000 by default. Set `PORT` to change it. Restart after editing source files. No build step or database is required.
+Open [localhost:3000](http://localhost:3000). Set `PORT` to change the port. Restart the server after changing source files. No database or AI API key is needed.
 
-## GitHub Pages
+## How the demos work
 
-Set the Pages publishing source to **GitHub Actions** in the repository settings. Push to `main` or run **Publish MicroMax** in Actions. The workflow tests the app, takes the deployment URL from GitHub, generates static HTML and uploads only the contents of `dist/`.
+MicroMax uses HTML, CSS, and vanilla JavaScript. The Node.js server renders the catalog and detail pages. A static build uses the same renderer. The browser initializes demos as they approach the viewport.
 
-To preview a static build at the domain root, run `npm run build` and serve `dist/` on port 4173. To build for a project path, set `SITE_URL` to the full site URL including the repository name. Every page has its own directory and a canonical URL ending in a slash.
+- **Accessibility.** The gallery supports keyboard navigation and reduced motion. Many gesture demos also include buttons. Check generated code with your own accessibility requirements before shipping.
+- **Privacy.** Bookmarks and requested settings stay in the browser. The footer lets visitors opt in to remembering the gallery color. The app includes no advertising or analytics scripts.
+- **Device feedback.** Sound effects start after the visitor enables sound. Haptics depend on device support. Voice meters request microphone access on activation and process levels locally. The editable captions use sample text.
+- **Sample state.** Camera capture, server responses, rewards, media playback, and live presence are simulations. Connect production components to your own APIs and test failure states.
 
-Project sites publish discovery files under the repository path. Search engines consult the domain root for robots.txt. To control that file, use a dedicated custom domain or manage the account's root Pages site. Submit the project sitemap directly when using a shared domain.
+## Deploy to GitHub Pages
 
-## Node deployment
+1. In [Settings → Pages](https://github.com/vinita-byte/Micromax/settings/pages), choose **GitHub Actions** as the publishing source.
+2. Push to `main` or run [Publish MicroMax](https://github.com/vinita-byte/Micromax/actions/workflows/pages.yml) manually.
+3. Open the deployment URL from the successful workflow run.
 
-Run `npm ci --omit=dev` and `npm start` on a public Node host. Set `SITE_URL` to the public HTTPS origin, with no path. This controls canonical URLs, structured data, the sitemap and crawler files. The request host is used for local testing when `SITE_URL` is unset. Serve from the root of the domain.
+The workflow runs the tests, reads the Pages URL, builds static HTML, and publishes `dist/`. To generate the same files locally for this repository, run the following command.
 
-The public catalog, categories, and interaction pages use server-rendered HTML. The server exposes `/robots.txt`, `/sitemap.xml`, `/llms.txt` and `/LLMs.txt`. The personal saved view is marked noindex. Allow anonymous GET requests through the hosting provider and CDN. Submit the deployed sitemap to search engines as needed. Crawl permissions do not guarantee indexing.
+```sh
+SITE_URL=https://vinita-byte.github.io/Micromax/ npm run build
+```
 
-Before publication, review the policy text in `public/app.js` against the deployment's logging, storage, and legal requirements. The app includes no tracking scripts or advertising. The footer opens consent controls for optional color persistence. Requested bookmarks and functional settings are stored in the browser.
+For a different domain or repository path, set `SITE_URL` to the full public base URL. For a Node deployment at the domain root, use `npm ci --omit=dev` and `npm start` with `SITE_URL` set to the public origin.
 
-## Demos
+### Search and discovery
 
-These are local interaction examples. Network, authentication, billing, rewards, notification delivery, multi-user activity and media playback use sample state. Camera feedback simulates capture. Voice meters request microphone access only when activated and process levels in the browser. The mic surge example types sample captions, which can be edited. It does not transcribe speech. Sound effects use Web Audio after enabling sound. Haptics depend on browser and device vibration support. Test production integrations separately.
+The homepage, 10 category pages, and 155 interaction pages include HTML content, canonical links, and structured data. The personal Saved page is excluded from the sitemap and marked `noindex`.
 
-## Files
+The build publishes `sitemap.xml`, `robots.txt`, `llms.txt`, and `LLMs.txt`. Search engines check the domain root for `robots.txt`. A GitHub project site can publish only under its repository path. Use a custom domain or the account's root Pages site to manage domain-wide crawler rules.
 
-- `library.json` contains the names, prompts, references and categories.
-- `server.js` renders pages and discovery files. `wave.js` draws the masthead graphic.
-- `public/app.js` handles gallery controls, persistence and policy dialogs.
-- `public/demos.js` contains the examples, keyed by their original numbers.
-- `test.js` verifies catalog completeness, links and metadata.
-- Inter and Manrope are locally served from Fontsource. Icons come from Lucide. See the packages for their licenses.
+## Project files
+
+| File | Purpose |
+| --- | --- |
+| [library.json](library.json) | Names, prompts, categories, use cases, Figma notes, and references |
+| [public/demos.js](public/demos.js) | Interactive examples keyed by number |
+| [public/app.js](public/app.js) | Search, bookmarks, customization, and policy dialogs |
+| [public/style.css](public/style.css) and [public/demo.css](public/demo.css) | Layout, themes, and motion |
+| [server.js](server.js) and [build.js](build.js) | Node server, static pages, and discovery files |
+| [test.js](test.js) | Catalog, metadata, link, and subpath checks |
+
+## Credits
+
+Created by **What the Web**. Icons by [Lucide](https://lucide.dev/). Inter and Manrope are served locally through [Fontsource](https://fontsource.org/).
