@@ -1,0 +1,27 @@
+{
+  "name": "micromax",
+  "version": "1.0.0",
+  "description": "MicroMax interactive micro-interaction gallery and prompt library",
+  "main": "server.js",
+  "scripts": {
+    "test": "node --test test.js",
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build": "node build.js"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.0",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "lucide": "^1.96.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "private": true
+}

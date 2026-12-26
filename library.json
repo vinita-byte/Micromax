@@ -1,0 +1,1397 @@
+[
+  {
+    "id": 1,
+    "name": "Heart pop / like burst",
+    "category": "Buttons, toggles and actions",
+    "use": "likes and favourites.",
+    "prompt": "A like button whose heart fills, pops to 120% and settles, with a small particle burst only when liking, not unliking. Roll back if saving fails.",
+    "figma": "Variants Off and On. In On, fill the heart, scale it to 120% and spread six dots around it. On click, Smart animate with a bouncy spring, then After delay back to 100%.",
+    "reference": "NN/g, Microinteractions"
+  },
+  {
+    "id": 2,
+    "name": "Ripple effect",
+    "category": "Buttons, toggles and actions",
+    "use": "showing exactly where a tap landed.",
+    "prompt": "A ripple that starts at the exact click or touch point, spreads across the button and fades in 400 ms. For keyboard presses, start it from the centre.",
+    "figma": "Turn on Clip content for the button. Add a tiny transparent circle, then a second variant where it covers the button and fades out. While pressing, Smart animate.",
+    "reference": "Material Design, Ripples"
+  },
+  {
+    "id": 3,
+    "name": "Press-down button",
+    "category": "Buttons, toggles and actions",
+    "use": "any primary button.",
+    "prompt": "Buttons that sink 3 px and reduce their shadow while held, and spring back on release, within 100 ms.",
+    "figma": "Pressed variant moves 3 px down and loses its shadow. Trigger While pressing.",
+    "reference": "Material Design, Buttons"
+  },
+  {
+    "id": 4,
+    "name": "Magnetic button",
+    "category": "Buttons, toggles and actions",
+    "use": "one hero call to action on desktop.",
+    "prompt": "A button that drifts up to 8 px toward a nearby cursor and springs back when it leaves. Disable on touch devices.",
+    "figma": "Fake it with invisible hotspots around the button. Mouse enter on each shifts the button a few pixels that way.",
+    "reference": "MDN, Element pointer events"
+  },
+  {
+    "id": 5,
+    "name": "Morphing submit button",
+    "category": "Buttons, toggles and actions",
+    "use": "forms and payments.",
+    "prompt": "A submit button that shrinks to a spinner, then shows a tick on real success or returns with an error message on failure. Block double submission.",
+    "figma": "Four variants: Label, circle with spinner, circle with tick, error. Chain them with After delay and Smart animate.",
+    "reference": "NN/g, Visibility of system status"
+  },
+  {
+    "id": 6,
+    "name": "Hold-to-confirm",
+    "category": "Buttons, toggles and actions",
+    "use": "deleting or sending something costly.",
+    "prompt": "A button that must be held for 1.5 seconds while it fills. Releasing early cancels. Holding Space works too, with an accessible alternative confirmation.",
+    "figma": "A fill bar at 0 width and at full width. Use While pressing with a 1500 ms linear Smart animate.",
+    "reference": "W3C, WCAG quick reference"
+  },
+  {
+    "id": 7,
+    "name": "Elastic toggle",
+    "category": "Buttons, toggles and actions",
+    "use": "settings that apply instantly.",
+    "prompt": "A toggle whose knob stretches as it travels and settles with a slight overshoot, exposed to screen readers as a switch.",
+    "figma": "Off and On variants with the same layer names. In a middle frame stretch the knob wider. Smart animate with a spring.",
+    "reference": "W3C ARIA patterns, Switch"
+  },
+  {
+    "id": 8,
+    "name": "Skeuomorphic slide toggle",
+    "category": "Buttons, toggles and actions",
+    "use": "playful or hardware-style controls.",
+    "prompt": "A realistic switch with a recessed track and raised thumb that can be tapped or dragged and snaps to the nearer side.",
+    "figma": "Add inner shadow to the track and a soft drop shadow to the knob. Use On drag to Change to the On variant.",
+    "reference": "W3C ARIA patterns, Switch"
+  },
+  {
+    "id": 9,
+    "name": "Icon morph",
+    "category": "Buttons, toggles and actions",
+    "use": "play and pause, menu and close.",
+    "prompt": "A menu icon whose three lines turn into a close X in 200 ms and reverse cleanly if tapped midway. Update its spoken label too.",
+    "figma": "Draw each icon from the same named lines. Variant B rotates and moves them. Smart animate.",
+    "reference": "NN/g, Animation and motion in UX"
+  },
+  {
+    "id": 10,
+    "name": "Floating action button expand",
+    "category": "Buttons, toggles and actions",
+    "use": "the one main action on a mobile screen.",
+    "prompt": "A round floating button that grows into a labelled panel and closes on outside tap or Escape.",
+    "figma": "Variant A is a 56 px circle, B is a labelled pill or card with the same layer name. On click, Smart animate.",
+    "reference": "Material Design, Floating action button"
+  },
+  {
+    "id": 11,
+    "name": "Speed dial fan-out",
+    "category": "Buttons, toggles and actions",
+    "use": "three to five related quick actions.",
+    "prompt": "A floating button that fans out four labelled actions with a 40 ms stagger, rotates its plus into an X, and traps keyboard focus while open.",
+    "figma": "Stack mini buttons behind the main one at 0% opacity. Open variant spreads them upward or in an arc.",
+    "reference": "Material Design 3, Components"
+  },
+  {
+    "id": 12,
+    "name": "Split button drawer",
+    "category": "Buttons, toggles and actions",
+    "use": "a default action plus options, such as Publish or Schedule.",
+    "prompt": "A split button where the main part runs the default and the arrow reveals a menu with keyboard navigation.",
+    "figma": "Make the label and arrow separate hotspots. The arrow opens an overlay menu below.",
+    "reference": "W3C ARIA patterns, Menu button"
+  },
+  {
+    "id": 13,
+    "name": "Shake on invalid click",
+    "category": "Buttons, toggles and actions",
+    "use": "explaining why a button will not work.",
+    "prompt": "When a not-ready button is tapped, shake it briefly and show the reason in text. Keep it focusable so the reason can be read.",
+    "figma": "Frames offset left, right, left, centre by 8 px, chained with 50 ms After delay.",
+    "reference": "NN/g, Error-message guidelines"
+  },
+  {
+    "id": 14,
+    "name": "Bookmark ribbon drop",
+    "category": "Buttons, toggles and actions",
+    "use": "save for later.",
+    "prompt": "A bookmark that fills as a ribbon drops into place, with an Undo toast.",
+    "figma": "A ribbon layer above a clipped frame. The saved variant moves it down into view with a spring.",
+    "reference": "NN/g, Microinteractions"
+  },
+  {
+    "id": 15,
+    "name": "Upvote and downvote bounce",
+    "category": "Buttons, toggles and actions",
+    "use": "forums and feedback boards.",
+    "prompt": "Voting arrows that hop, update the score with a rolling digit and allow only one vote state per person.",
+    "figma": "Variants Neutral, Up and Down. Move the arrow 4 px and change the score.",
+    "reference": "NN/g, Visibility of system status"
+  },
+  {
+    "id": 16,
+    "name": "Add to cart fly-to-bag",
+    "category": "Buttons, toggles and actions",
+    "use": "shops.",
+    "prompt": "On Add to cart, send a small copy of the product image in an arc to the bag, bump the bag and update the count after the cart confirms.",
+    "figma": "Duplicate the product thumbnail. In frame two place it, tiny, on the cart icon and add a badge. Smart animate.",
+    "reference": "NN/g, Animation and motion in UX"
+  },
+  {
+    "id": 17,
+    "name": "Copy to clipboard tick",
+    "category": "Buttons, toggles and actions",
+    "use": "codes, links and prompts.",
+    "prompt": "A copy button that shows Copied for 1.5 seconds only after copying succeeds, and offers manual selection if it fails.",
+    "figma": "Variant swaps the copy icon for a tick and Copied. After delay 1500 ms, change back.",
+    "reference": "Apple HIG, Feedback"
+  },
+  {
+    "id": 18,
+    "name": "Reaction picker",
+    "category": "Buttons, toggles and actions",
+    "use": "chat and social posts.",
+    "prompt": "Long-press or hover opens an emoji tray that stays on screen, enlarges the emoji under the finger and has a keyboard-friendly button to open it.",
+    "figma": "While pressing opens an overlay tray above the button. Mouse enter scales each emoji to 140%.",
+    "reference": "Apple HIG, Context menus"
+  },
+  {
+    "id": 19,
+    "name": "Double-tap heart overlay",
+    "category": "Buttons, toggles and actions",
+    "use": "photo and video feeds.",
+    "prompt": "Double-tapping a photo likes it and flashes a large heart where tapped. It never unlikes, and the visible like button still works.",
+    "figma": "Figma has no double-tap trigger. Use two quick clicks across two frames, ending with a large fading heart.",
+    "reference": "Apple HIG, Gestures"
+  },
+  {
+    "id": 20,
+    "name": "Slide to confirm a destructive action",
+    "category": "Buttons, toggles and actions",
+    "use": "irreversible actions on touch.",
+    "prompt": "A slide-to-confirm control that snaps back if released before 90%, with a button-and-dialog alternative for keyboard and motor accessibility.",
+    "figma": "A thumb in a track with On drag to a Confirmed variant.",
+    "reference": "W3C, Dragging movements"
+  },
+  {
+    "id": 21,
+    "name": "Rubber banding",
+    "category": "Scrolling, overscroll and navigation",
+    "use": "signalling the end of a list.",
+    "prompt": "Elastic resistance when scrolling past either end of this list, springing back on release, without breaking native phone scrolling.",
+    "figma": "On drag the list to a copy pulled 60 px past its end, then After delay spring back.",
+    "reference": "MDN, CSS overscroll behavior"
+  },
+  {
+    "id": 22,
+    "name": "Pull to refresh",
+    "category": "Scrolling, overscroll and navigation",
+    "use": "feeds and inboxes.",
+    "prompt": "Pull down to refresh with a progress arrow, a trigger threshold, a success or failure message and a visible Refresh button as backup.",
+    "figma": "On drag down to a frame with a spinner, After delay to a frame with new items.",
+    "reference": "NN/g, Microinteractions"
+  },
+  {
+    "id": 23,
+    "name": "Shrinking sticky header",
+    "category": "Scrolling, overscroll and navigation",
+    "use": "long pages.",
+    "prompt": "A header that compacts smoothly after 80 px of scrolling without making the page content jump.",
+    "figma": "Set the header to Sticky. Fake the shrink with On drag between tall and compact header variants.",
+    "reference": "MDN, Scroll-driven animations"
+  },
+  {
+    "id": 24,
+    "name": "Hide on scroll bars",
+    "category": "Scrolling, overscroll and navigation",
+    "use": "more reading room on mobile.",
+    "prompt": "Hide the top and bottom bars when scrolling down and reveal them on any upward scroll, at the page top and on keyboard focus.",
+    "figma": "On drag up moves the bars off screen; drag down brings them back.",
+    "reference": "MDN, Scroll-driven animations"
+  },
+  {
+    "id": 25,
+    "name": "Reading progress bar",
+    "category": "Scrolling, overscroll and navigation",
+    "use": "articles.",
+    "prompt": "A slim bar showing how much of the article body has been read, excluding comments and footer.",
+    "figma": "A fixed thin bar. Mock three widths in separate frames.",
+    "reference": "MDN, Scroll-driven animations"
+  },
+  {
+    "id": 26,
+    "name": "Parallax depth",
+    "category": "Scrolling, overscroll and navigation",
+    "use": "storytelling landing pages.",
+    "prompt": "Gentle parallax with background moving at half speed, switched off for reduced motion and low-end phones.",
+    "figma": "Move background layers a shorter distance than foreground layers between two frames.",
+    "reference": "MDN, Reduced motion setting"
+  },
+  {
+    "id": 27,
+    "name": "Scroll-linked scrubbing",
+    "category": "Scrolling, overscroll and navigation",
+    "use": "product reveals.",
+    "prompt": "An animation whose progress follows scroll position in both directions, without hijacking scroll speed.",
+    "figma": "Cannot be tied to scroll position. Storyboard five frames and drag between them.",
+    "reference": "MDN, Scroll-driven animations"
+  },
+  {
+    "id": 28,
+    "name": "Scroll-triggered stagger",
+    "category": "Scrolling, overscroll and navigation",
+    "use": "card grids.",
+    "prompt": "Cards fade up 24 px with a 60 ms stagger when they enter the screen, once only, and stay visible if scripts fail.",
+    "figma": "Start cards 24 px lower at 0% opacity. After delay, bring them in one at a time.",
+    "reference": "MDN, Scroll-triggered animations"
+  },
+  {
+    "id": 29,
+    "name": "Snap scrolling",
+    "category": "Scrolling, overscroll and navigation",
+    "use": "full-screen stories and pickers.",
+    "prompt": "Sections that snap into place after scrolling while allowing tall content to be read fully.",
+    "figma": "On drag moves to the next frame with Smart animate.",
+    "reference": "MDN, CSS scroll snap"
+  },
+  {
+    "id": 30,
+    "name": "Back-to-top pill",
+    "category": "Scrolling, overscroll and navigation",
+    "use": "long feeds.",
+    "prompt": "A Back to top pill that appears after two screens of scrolling, does not cover content and moves focus to the top.",
+    "figma": "A fixed pill with Scroll to the top frame on click.",
+    "reference": "MDN, Scroll-triggered animations"
+  },
+  {
+    "id": 31,
+    "name": "Tab indicator glider",
+    "category": "Scrolling, overscroll and navigation",
+    "use": "tabbed sections.",
+    "prompt": "An underline that slides and resizes between tabs, with arrow key navigation and the active tab kept in the web address.",
+    "figma": "One underline layer with the same name, positioned under each tab per variant.",
+    "reference": "W3C ARIA patterns, Tabs"
+  },
+  {
+    "id": 32,
+    "name": "Bottom nav icon lift",
+    "category": "Scrolling, overscroll and navigation",
+    "use": "mobile apps.",
+    "prompt": "The selected bottom nav icon fills and hops once, with its label always visible.",
+    "figma": "Active variant raises the icon 4 px and fills it.",
+    "reference": "Material Design 3, Components"
+  },
+  {
+    "id": 33,
+    "name": "Sheet backdrop dim",
+    "category": "Scrolling, overscroll and navigation",
+    "use": "focusing attention on a drawer.",
+    "prompt": "Opening a sheet fades in a dim backdrop, locks background scrolling and closes on backdrop tap or Escape.",
+    "figma": "Open overlay with a 50% black background and Move in from the bottom.",
+    "reference": "Material Design, Bottom sheets"
+  },
+  {
+    "id": 34,
+    "name": "Draggable bottom sheet",
+    "category": "Scrolling, overscroll and navigation",
+    "use": "maps, filters and carts.",
+    "prompt": "A bottom sheet that follows the finger and snaps to three heights based on speed, with a handle button that also cycles them.",
+    "figma": "Three variants: peek, half and full, linked with On drag.",
+    "reference": "Material Design, Bottom sheets"
+  },
+  {
+    "id": 35,
+    "name": "Edge-swipe back preview",
+    "category": "Scrolling, overscroll and navigation",
+    "use": "stacked screens.",
+    "prompt": "Swiping from the left edge previews the previous screen and cancels if released early. Do not fight the phone's own back gesture.",
+    "figma": "On drag from a thin left-edge hotspot with Move out, revealing the previous screen.",
+    "reference": "Apple HIG, Gestures"
+  },
+  {
+    "id": 36,
+    "name": "Breadcrumb overflow",
+    "category": "Scrolling, overscroll and navigation",
+    "use": "deep folders.",
+    "prompt": "Collapse middle breadcrumbs into an ellipsis that expands on click or Enter.",
+    "figma": "An ellipsis item that opens an overlay of hidden levels.",
+    "reference": "W3C ARIA patterns, Breadcrumb"
+  },
+  {
+    "id": 37,
+    "name": "Scrollspy highlight",
+    "category": "Scrolling, overscroll and navigation",
+    "use": "docs and long guides.",
+    "prompt": "Highlight the table of contents link for the section being read and keep it right at the very bottom of the page.",
+    "figma": "A fixed table of contents with one variant per active section.",
+    "reference": "NN/g, Visibility of system status"
+  },
+  {
+    "id": 38,
+    "name": "Carousel peek and snap",
+    "category": "Scrolling, overscroll and navigation",
+    "use": "products and stories.",
+    "prompt": "A swipeable carousel showing a peek of the next card, snapping neatly, with arrow buttons and no autoplay.",
+    "figma": "Set overflow to Horizontal and let the next card show about 20%.",
+    "reference": "W3C ARIA patterns, Carousel"
+  },
+  {
+    "id": 39,
+    "name": "Auto-hiding scrollbar",
+    "category": "Scrolling, overscroll and navigation",
+    "use": "custom panels.",
+    "prompt": "A scrollbar thumb that widens on hover and fades when idle, only where it stays usable and respects system settings.",
+    "figma": "Variants for hidden, thin and thick thumb using While hovering.",
+    "reference": "NN/g, Animation and motion in UX"
+  },
+  {
+    "id": 40,
+    "name": "Smooth anchor glide",
+    "category": "Scrolling, overscroll and navigation",
+    "use": "one-page sites.",
+    "prompt": "Jump links that glide to their section, stop below the sticky header, move focus there and jump instantly for reduced motion.",
+    "figma": "Scroll to action with an ease in and out animation.",
+    "reference": "MDN, Reduced motion setting"
+  },
+  {
+    "id": 41,
+    "name": "Swipe to delete or archive",
+    "category": "Gestures, drag and drop",
+    "use": "inboxes.",
+    "prompt": "Swipe a row to archive, with an icon revealed behind it, an Undo toast and the same action in a menu.",
+    "figma": "On drag the row to a variant moved off screen, then close the gap.",
+    "reference": "W3C, Pointer gestures"
+  },
+  {
+    "id": 42,
+    "name": "Swipe action reveal",
+    "category": "Gestures, drag and drop",
+    "use": "several row actions.",
+    "prompt": "Swiping a row reveals Edit and Delete buttons, only one row open at a time.",
+    "figma": "Place buttons behind the row. On drag shifts the row 160 px.",
+    "reference": "Apple HIG, Gestures"
+  },
+  {
+    "id": 43,
+    "name": "Card deck swipe",
+    "category": "Gestures, drag and drop",
+    "use": "quick yes or no choices.",
+    "prompt": "A card stack where cards tilt with the drag and fly off past a threshold, with Yes, No and Undo buttons.",
+    "figma": "Stack cards. On drag rotates the top card 15 degrees off screen and scales the next up.",
+    "reference": "W3C, Pointer gestures"
+  },
+  {
+    "id": 44,
+    "name": "Drag lift shadow",
+    "category": "Gestures, drag and drop",
+    "use": "boards and builders.",
+    "prompt": "A picked-up card lifts, tilts slightly and drops back with a spring.",
+    "figma": "Lifted variant scales to 103% with a larger shadow. Trigger Mouse down.",
+    "reference": "Apple HIG, Drag and drop"
+  },
+  {
+    "id": 45,
+    "name": "Drop zone highlight",
+    "category": "Gestures, drag and drop",
+    "use": "file uploads.",
+    "prompt": "A drop area that highlights while a file is over it, rejects wrong types with a reason and also has a Browse button.",
+    "figma": "Variant with dashed border, tint and 102% scale.",
+    "reference": "MDN, Drag events"
+  },
+  {
+    "id": 46,
+    "name": "Reorder shift-apart",
+    "category": "Gestures, drag and drop",
+    "use": "playlists and to-do lists.",
+    "prompt": "A reorderable list where items slide apart to make room, saves the order and offers Move up and Move down.",
+    "figma": "Frame two moves the dragged item and shifts neighbours. Smart animate on drag.",
+    "reference": "W3C, Dragging movements"
+  },
+  {
+    "id": 47,
+    "name": "Pinch to zoom",
+    "category": "Gestures, drag and drop",
+    "use": "photos and maps.",
+    "prompt": "Pinch to zoom centred between the fingers, with limits, double-tap reset and plus and minus buttons.",
+    "figma": "No pinch trigger. Use a tap between normal and zoomed frames.",
+    "reference": "W3C, Pointer gestures"
+  },
+  {
+    "id": 48,
+    "name": "Two-finger rotate",
+    "category": "Gestures, drag and drop",
+    "use": "photo editors.",
+    "prompt": "Two-finger rotation that snaps near 0, 90, 180 and 270 degrees, with rotate buttons.",
+    "figma": "No rotate gesture. Mock with a draggable handle and a rotated frame.",
+    "reference": "W3C, Pointer gestures"
+  },
+  {
+    "id": 49,
+    "name": "Long-press menu",
+    "category": "Gestures, drag and drop",
+    "use": "secondary actions on mobile.",
+    "prompt": "Long-press an item for a context menu that pops from it, with a visible three-dot button doing the same.",
+    "figma": "While pressing opens an overlay menu and dims the rest.",
+    "reference": "Apple HIG, Context menus"
+  },
+  {
+    "id": 50,
+    "name": "Momentum flick",
+    "category": "Gestures, drag and drop",
+    "use": "custom wheels and galleries.",
+    "prompt": "A flick that continues with the finger's speed, slows naturally and stops when touched.",
+    "figma": "Scrolling frames glide on devices. Otherwise use a long ease out.",
+    "reference": "Apple HIG, Gestures"
+  },
+  {
+    "id": 51,
+    "name": "Marquee selection",
+    "category": "Gestures, drag and drop",
+    "use": "file managers and canvases.",
+    "prompt": "Click and drag to draw a selection box, with Shift to add and Ctrl or Command A to select all.",
+    "figma": "On drag from a tiny rectangle to a large one with items selected.",
+    "reference": "W3C, Dragging movements"
+  },
+  {
+    "id": 52,
+    "name": "Slider value tooltip",
+    "category": "Gestures, drag and drop",
+    "use": "price and volume.",
+    "prompt": "A slider whose thumb grows and shows its value while active, works with arrow keys and allows typing a number.",
+    "figma": "Pressed variant enlarges the thumb and shows a bubble.",
+    "reference": "W3C ARIA patterns, Slider"
+  },
+  {
+    "id": 53,
+    "name": "Snap-to-tick range slider",
+    "category": "Gestures, drag and drop",
+    "use": "budget filters.",
+    "prompt": "A two-thumb range slider that snaps to marked steps and never lets the thumbs cross.",
+    "figma": "Variants with the thumb on each tick, linked by On drag.",
+    "reference": "W3C ARIA patterns, Slider"
+  },
+  {
+    "id": 54,
+    "name": "Rotary dial",
+    "category": "Gestures, drag and drop",
+    "use": "audio controls and timers.",
+    "prompt": "A dial that turns with a circular or vertical drag, with arrow keys and a numeric readout.",
+    "figma": "Variants rotating a knob in steps, linked by On drag.",
+    "reference": "W3C, Dragging movements"
+  },
+  {
+    "id": 55,
+    "name": "Pull-down search",
+    "category": "Gestures, drag and drop",
+    "use": "keeping search out of the way.",
+    "prompt": "Pulling down at the top reveals a search bar, with a search icon as the visible alternative.",
+    "figma": "On drag the list down to reveal a search field above it.",
+    "reference": "Apple HIG, Gestures"
+  },
+  {
+    "id": 56,
+    "name": "Swipe to reply",
+    "category": "Gestures, drag and drop",
+    "use": "chat.",
+    "prompt": "Swiping a message indents it, shows a reply icon and quotes it in the composer, with Reply also in the message menu.",
+    "figma": "On drag the bubble 48 px right, show a reply arrow, then spring back with a quote above the input.",
+    "reference": "W3C, Pointer gestures"
+  },
+  {
+    "id": 57,
+    "name": "Floating label",
+    "category": "Forms, inputs and validation",
+    "use": "compact forms.",
+    "prompt": "Labels that float up on focus and stay up when filled or autofilled by the browser.",
+    "figma": "Variants with the label inside the field and small above it. Smart animate.",
+    "reference": "NN/g, Cognitive load in forms"
+  },
+  {
+    "id": 58,
+    "name": "Focus ring glow",
+    "category": "Forms, inputs and validation",
+    "use": "every input.",
+    "prompt": "A clear, high-contrast focus ring on all controls. Never remove focus outlines without a replacement.",
+    "figma": "Focused variant with a 2 px outline and soft glow.",
+    "reference": "W3C, WCAG quick reference"
+  },
+  {
+    "id": 59,
+    "name": "Inline validation",
+    "category": "Forms, inputs and validation",
+    "use": "email and username fields.",
+    "prompt": "Validate after the person leaves the field, show a tick or a specific fix in words, and check again on the server.",
+    "figma": "Default, Valid and Error variants. Chain offset frames for the shake.",
+    "reference": "NN/g, Errors in forms"
+  },
+  {
+    "id": 60,
+    "name": "Password strength meter",
+    "category": "Forms, inputs and validation",
+    "use": "sign-up.",
+    "prompt": "A strength meter with words and a checklist, favouring length, allowing paste and password managers.",
+    "figma": "Four bar segments with variants from weak to strong.",
+    "reference": "NN/g, Cognitive load in forms"
+  },
+  {
+    "id": 61,
+    "name": "Show password toggle",
+    "category": "Forms, inputs and validation",
+    "use": "all password fields.",
+    "prompt": "An eye button that shows or hides the password, keeps cursor position and announces its state.",
+    "figma": "Swap dots for text and eye for eye-off.",
+    "reference": "NN/g, Cognitive load in forms"
+  },
+  {
+    "id": 62,
+    "name": "Character counter",
+    "category": "Forms, inputs and validation",
+    "use": "bios and posts.",
+    "prompt": "A live counter that warns at 90%, explains overflow without cutting pasted text and counts emoji correctly.",
+    "figma": "Variants for normal, near limit and over.",
+    "reference": "NN/g, Errors in forms"
+  },
+  {
+    "id": 63,
+    "name": "Typeahead dropdown",
+    "category": "Forms, inputs and validation",
+    "use": "search and city fields.",
+    "prompt": "Suggestions after a short typing pause, matched letters bold, arrow key support, a no-results state and stale responses ignored.",
+    "figma": "On click opens an overlay list below the field. Add a variant with a highlighted match.",
+    "reference": "W3C ARIA patterns, Combobox"
+  },
+  {
+    "id": 64,
+    "name": "Chip creation",
+    "category": "Forms, inputs and validation",
+    "use": "tags and invitees.",
+    "prompt": "Pressing Enter or comma turns text into a chip that pops in, with duplicates blocked and pasted lists split.",
+    "figma": "Add a pill in the next frame, starting at 80% scale.",
+    "reference": "Material Design 3, Chips"
+  },
+  {
+    "id": 65,
+    "name": "Chip dismiss",
+    "category": "Forms, inputs and validation",
+    "use": "removing filters.",
+    "prompt": "Chips shrink out when removed, others close the gap and focus moves to the next chip.",
+    "figma": "Chip shrinks to zero and neighbours slide over using auto layout.",
+    "reference": "Material Design, Chips"
+  },
+  {
+    "id": 66,
+    "name": "Checkbox tick draw",
+    "category": "Forms, inputs and validation",
+    "use": "consent and to-dos.",
+    "prompt": "A real checkbox whose tick draws itself in 200 ms, with the whole label clickable.",
+    "figma": "Reveal the tick by widening a clipping frame.",
+    "reference": "W3C ARIA patterns, Checkbox"
+  },
+  {
+    "id": 67,
+    "name": "Radio dot pop",
+    "category": "Forms, inputs and validation",
+    "use": "choosing one option.",
+    "prompt": "Radio buttons whose dot pops in, grouped properly for keyboard arrows.",
+    "figma": "Inner dot scales from 0 to full with a spring.",
+    "reference": "W3C ARIA patterns, Radio group"
+  },
+  {
+    "id": 68,
+    "name": "Rolling stepper",
+    "category": "Forms, inputs and validation",
+    "use": "quantities.",
+    "prompt": "Plus and minus buttons with the number rolling up or down, limits enforced and direct typing allowed.",
+    "figma": "Stack numbers in a clipped frame and move the stack.",
+    "reference": "NN/g, Animation and motion in UX"
+  },
+  {
+    "id": 69,
+    "name": "Clear button",
+    "category": "Forms, inputs and validation",
+    "use": "search fields.",
+    "prompt": "Show an X only when the field has text; clearing keeps focus in the field.",
+    "figma": "Filled variant fades in an X.",
+    "reference": "NN/g, Cognitive load in forms"
+  },
+  {
+    "id": 70,
+    "name": "OTP auto-advance",
+    "category": "Forms, inputs and validation",
+    "use": "login codes.",
+    "prompt": "A six-digit code input that advances automatically, handles paste, backspace and phone autofill.",
+    "figma": "One variant per filled box with the active box pulsing.",
+    "reference": "W3C, WCAG quick reference"
+  },
+  {
+    "id": 71,
+    "name": "Date wheel",
+    "category": "Forms, inputs and validation",
+    "use": "birthdays on mobile.",
+    "prompt": "A snapping day, month, year wheel with correct month lengths and a typed-date alternative. Prefer the native picker if it is good enough.",
+    "figma": "Clipped vertical scrolling columns with a highlighted centre band.",
+    "reference": "Apple HIG, Pickers"
+  },
+  {
+    "id": 72,
+    "name": "Swatch selection ring",
+    "category": "Forms, inputs and validation",
+    "use": "product colours.",
+    "prompt": "Colour swatches with an animated ring, the colour name in text and sold-out states.",
+    "figma": "Selected variant adds an outer ring and tick.",
+    "reference": "NN/g, Visibility of system status"
+  },
+  {
+    "id": 73,
+    "name": "Auto-masking",
+    "category": "Forms, inputs and validation",
+    "use": "phone and card numbers.",
+    "prompt": "Add spacing as the person types without moving the cursor, accept pasted values and international formats. Leave card entry to the payment provider's own fields.",
+    "figma": "Cannot format typing. Show empty, partial and complete frames.",
+    "reference": "NN/g, Cognitive load in forms"
+  },
+  {
+    "id": 74,
+    "name": "Form stepper progress",
+    "category": "Forms, inputs and validation",
+    "use": "onboarding and checkout.",
+    "prompt": "A step indicator that fills as steps are completed, keeps entered data on Back and survives a refresh.",
+    "figma": "Variants per step with a growing connector line.",
+    "reference": "NN/g, Cognitive load in forms"
+  },
+  {
+    "id": 75,
+    "name": "Skeleton shimmer",
+    "category": "Loading, progress and system status",
+    "use": "content with a known layout.",
+    "prompt": "Skeletons matching the final layout so nothing jumps, replaced by an error with Retry if loading fails.",
+    "figma": "Grey blocks with a gradient band moving across, looped with After delay.",
+    "reference": "NN/g, Skeleton screens"
+  },
+  {
+    "id": 76,
+    "name": "Spinner",
+    "category": "Loading, progress and system status",
+    "use": "short waits of unknown length.",
+    "prompt": "A spinner that appears only after 300 ms, has a spoken label and gives up with a message after a timeout.",
+    "figma": "Variants rotating an arc, looped.",
+    "reference": "NN/g, Progress indicators"
+  },
+  {
+    "id": 77,
+    "name": "Determinate progress bar",
+    "category": "Loading, progress and system status",
+    "use": "uploads and installs.",
+    "prompt": "A progress bar driven by real progress that never moves backwards and offers Cancel.",
+    "figma": "Variants at 0, 50 and 100%.",
+    "reference": "NN/g, Progress indicators"
+  },
+  {
+    "id": 78,
+    "name": "Indeterminate progress bar",
+    "category": "Loading, progress and system status",
+    "use": "unknown duration.",
+    "prompt": "A looping bar at the top of the panel, removed the moment work ends.",
+    "figma": "A short segment moving left to right in a clipped track, looped.",
+    "reference": "Apple HIG, Loading"
+  },
+  {
+    "id": 79,
+    "name": "Circular progress ring",
+    "category": "Loading, progress and system status",
+    "use": "compact progress.",
+    "prompt": "A ring that fills smoothly with the percentage in the centre.",
+    "figma": "Use the ellipse Arc setting and change the sweep per variant.",
+    "reference": "Apple HIG, Loading"
+  },
+  {
+    "id": 80,
+    "name": "Optimistic update",
+    "category": "Loading, progress and system status",
+    "use": "likes, ticks and messages.",
+    "prompt": "Update the screen instantly, sync in the background and on failure roll back with a clear Retry. Never use this for payments.",
+    "figma": "Show the result on click immediately, plus a failed variant.",
+    "reference": "NN/g, Visibility of system status"
+  },
+  {
+    "id": 81,
+    "name": "Typing dots",
+    "category": "Loading, progress and system status",
+    "use": "chat and AI replies.",
+    "prompt": "Three bouncing dots only while a reply is truly being typed or generated, with a timeout.",
+    "figma": "Three dots raised one at a time, looped.",
+    "reference": "NN/g, Visibility of system status"
+  },
+  {
+    "id": 82,
+    "name": "Voice waveform",
+    "category": "Loading, progress and system status",
+    "use": "voice input.",
+    "prompt": "Bars that react to real microphone level, with clear listening, processing and stopped states and permission handling.",
+    "figma": "Variants with different bar heights, looped.",
+    "reference": "Apple HIG, Feedback"
+  },
+  {
+    "id": 83,
+    "name": "Upload completion morph",
+    "category": "Loading, progress and system status",
+    "use": "file transfers.",
+    "prompt": "Show percentage, then morph to a tick once the server confirms, or to Retry if it fails.",
+    "figma": "Percentage ring variant turning into a tick.",
+    "reference": "NN/g, Progress indicators"
+  },
+  {
+    "id": 84,
+    "name": "Sync status",
+    "category": "Loading, progress and system status",
+    "use": "notes and documents.",
+    "prompt": "A small cloud status showing Saving, Saved or Not saved, and warn before closing with unsaved work.",
+    "figma": "Cloud icon variants: syncing, saved, not saved.",
+    "reference": "NN/g, Visibility of system status"
+  },
+  {
+    "id": 85,
+    "name": "Offline banner",
+    "category": "Loading, progress and system status",
+    "use": "any mobile app.",
+    "prompt": "A banner when the connection drops, queued changes, and a brief Back online message after they send.",
+    "figma": "A banner sliding from the top; a green Back online variant that auto-hides.",
+    "reference": "Apple HIG, Feedback"
+  },
+  {
+    "id": 86,
+    "name": "Live pulse dot",
+    "category": "Loading, progress and system status",
+    "use": "live events and presence.",
+    "prompt": "A gentle pulsing dot beside the word Live, shown only while the status is real.",
+    "figma": "A ring scaling out and fading, looped.",
+    "reference": "MDN, Reduced motion setting"
+  },
+  {
+    "id": 87,
+    "name": "Battery or signal level",
+    "category": "Loading, progress and system status",
+    "use": "device dashboards.",
+    "prompt": "An indicator that animates between real levels and labels low state in words.",
+    "figma": "Variants per level with smooth width and colour change.",
+    "reference": "NN/g, Visibility of system status"
+  },
+  {
+    "id": 88,
+    "name": "Toast",
+    "category": "Loading, progress and system status",
+    "use": "brief confirmations.",
+    "prompt": "A toast that slides in, pauses while hovered or focused, stacks sensibly and is announced politely. Never put critical errors only in a toast.",
+    "figma": "Open overlay at the bottom, After delay Close overlay.",
+    "reference": "Material Design 3, Snackbars"
+  },
+  {
+    "id": 89,
+    "name": "Inline banner expand",
+    "category": "Loading, progress and system status",
+    "use": "warnings near content.",
+    "prompt": "A banner that expands for details and can be dismissed, remembering that choice.",
+    "figma": "Collapsed and expanded variants in auto layout.",
+    "reference": "NN/g, Error-message guidelines"
+  },
+  {
+    "id": 90,
+    "name": "Badge count pop",
+    "category": "Loading, progress and system status",
+    "use": "notifications and cart.",
+    "prompt": "The badge pops when the number rises, shows 99+ beyond 99 and hides at zero.",
+    "figma": "Badge scales to 130% then back.",
+    "reference": "Material Design 3, Badges"
+  },
+  {
+    "id": 91,
+    "name": "Unread dot clear",
+    "category": "Loading, progress and system status",
+    "use": "inboxes.",
+    "prompt": "Remove the unread dot once an item is actually seen, synced across devices, with Mark unread.",
+    "figma": "Dot shrinks and fades; text weight lightens.",
+    "reference": "Material Design 3, Badges"
+  },
+  {
+    "id": 92,
+    "name": "Background task pill",
+    "category": "Loading, progress and system status",
+    "use": "exports and AI jobs.",
+    "prompt": "A floating pill that tracks a long task across pages and links to the result.",
+    "figma": "Fixed pill with collapsed, expanded and done variants.",
+    "reference": "NN/g, Progress indicators"
+  },
+  {
+    "id": 93,
+    "name": "Hover lift",
+    "category": "Hover, cursor and pointer states",
+    "use": "clickable cards.",
+    "prompt": "Cards that lift on hover and keyboard focus, only if the card is clickable.",
+    "figma": "While hovering, move up 6 px and deepen the shadow.",
+    "reference": "NN/g, Animation and motion in UX"
+  },
+  {
+    "id": 94,
+    "name": "Magnetic hover",
+    "category": "Hover, cursor and pointer states",
+    "use": "portfolio navigation.",
+    "prompt": "Elements that lean toward the cursor by a few pixels, desktop only.",
+    "figma": "Fake with hotspots that nudge the element.",
+    "reference": "MDN, Element pointer events"
+  },
+  {
+    "id": 95,
+    "name": "Custom cursor morph",
+    "category": "Hover, cursor and pointer states",
+    "use": "creative sites.",
+    "prompt": "A cursor follower that grows over links, keeps the real cursor visible and disables on touch.",
+    "figma": "No live custom cursor. Mock the cursor states as layers.",
+    "reference": "MDN, Element pointer events"
+  },
+  {
+    "id": 96,
+    "name": "Spotlight glow",
+    "category": "Hover, cursor and pointer states",
+    "use": "dark feature grids.",
+    "prompt": "A soft radial glow that follows the cursor across cards without lowering text contrast.",
+    "figma": "A radial gradient shown on hover at a fixed point.",
+    "reference": "MDN, Element pointer events"
+  },
+  {
+    "id": 97,
+    "name": "Underline slide",
+    "category": "Hover, cursor and pointer states",
+    "use": "text links.",
+    "prompt": "Navigation underlines that grow from the left on hover and focus. Keep body-text links underlined at all times.",
+    "figma": "Underline width 0 to 100%, While hovering.",
+    "reference": "NN/g, Animation and motion in UX"
+  },
+  {
+    "id": 98,
+    "name": "Tooltip delay",
+    "category": "Hover, cursor and pointer states",
+    "use": "icon buttons.",
+    "prompt": "Tooltips after 400 ms, also on focus, dismissible with Escape and never holding essential information.",
+    "figma": "While hovering opens an overlay; add a short delay frame.",
+    "reference": "W3C, Content on hover or focus"
+  },
+  {
+    "id": 99,
+    "name": "Rich hover preview",
+    "category": "Hover, cursor and pointer states",
+    "use": "profiles and links.",
+    "prompt": "A preview card that stays open while the pointer moves into it, with a tap-through link on mobile.",
+    "figma": "While hovering shows a card overlay.",
+    "reference": "W3C, Content on hover or focus"
+  },
+  {
+    "id": 100,
+    "name": "Table row highlight",
+    "category": "Hover, cursor and pointer states",
+    "use": "dashboards.",
+    "prompt": "Highlight the hovered or focused row, with selected rows looking clearly different.",
+    "figma": "Row component with a hover variant.",
+    "reference": "NN/g, Visibility of system status"
+  },
+  {
+    "id": 101,
+    "name": "Image zoom on hover",
+    "category": "Hover, cursor and pointer states",
+    "use": "galleries.",
+    "prompt": "A slow zoom inside a clipped frame without shifting the layout.",
+    "figma": "Clip the frame and scale the image to 108%.",
+    "reference": "MDN, Reduced motion setting"
+  },
+  {
+    "id": 102,
+    "name": "Secondary actions reveal",
+    "category": "Hover, cursor and pointer states",
+    "use": "lists and tables.",
+    "prompt": "Reveal row actions on hover and focus, and show them permanently in a menu on touch.",
+    "figma": "Hover variant shows edit and delete icons.",
+    "reference": "W3C, Content on hover or focus"
+  },
+  {
+    "id": 103,
+    "name": "Pane resize handle",
+    "category": "Hover, cursor and pointer states",
+    "use": "editors.",
+    "prompt": "Draggable panes with a resize cursor, minimum widths, arrow key resizing and a remembered size.",
+    "figma": "Handle highlight on hover; mock two pane widths with On drag.",
+    "reference": "W3C, Dragging movements"
+  },
+  {
+    "id": 104,
+    "name": "External link icon shift",
+    "category": "Hover, cursor and pointer states",
+    "use": "outbound links.",
+    "prompt": "The external arrow nudges diagonally, and screen readers hear that the link leaves the site.",
+    "figma": "Arrow moves 3 px up and right on hover.",
+    "reference": "NN/g, Animation and motion in UX"
+  },
+  {
+    "id": 105,
+    "name": "Video scrubber preview",
+    "category": "Hover, cursor and pointer states",
+    "use": "video players.",
+    "prompt": "Hovering the timeline shows a thumbnail and timestamp, kept inside the player edges.",
+    "figma": "Variants showing a thumbnail at three positions.",
+    "reference": "W3C ARIA patterns, Slider"
+  },
+  {
+    "id": 106,
+    "name": "Map pin bounce",
+    "category": "Hover, cursor and pointer states",
+    "use": "store and property maps.",
+    "prompt": "Hovering a list item enlarges its map pin and the reverse, with the selected pin on top.",
+    "figma": "Pin scales and rises on hover.",
+    "reference": "NN/g, Animation and motion in UX"
+  },
+  {
+    "id": 107,
+    "name": "Modal scale and fade",
+    "category": "Modals, cards, accordions and transitions",
+    "use": "focused decisions.",
+    "prompt": "A modal that fades and scales in, traps focus, closes with Escape and returns focus to its button.",
+    "figma": "Open overlay with a dim background; scale from 95% using two frames.",
+    "reference": "W3C ARIA patterns, Modal dialog"
+  },
+  {
+    "id": 108,
+    "name": "Shared-element morph",
+    "category": "Modals, cards, accordions and transitions",
+    "use": "card to detail page.",
+    "prompt": "The tapped card expands into the detail view and reverses on Back, with a plain fade where unsupported.",
+    "figma": "Same layer names on both screens, then Smart animate.",
+    "reference": "MDN, View Transition API"
+  },
+  {
+    "id": 109,
+    "name": "Accordion expand",
+    "category": "Modals, cards, accordions and transitions",
+    "use": "FAQs.",
+    "prompt": "An accordion with smooth height change, rotating chevron and answers still findable by search engines.",
+    "figma": "Auto layout variants; rotate the chevron 180 degrees.",
+    "reference": "W3C ARIA patterns, Accordion"
+  },
+  {
+    "id": 110,
+    "name": "Card flip",
+    "category": "Modals, cards, accordions and transitions",
+    "use": "flashcards.",
+    "prompt": "A card that flips in 3D on click or Enter, hiding the back face from screen readers until shown.",
+    "figma": "Squash the front to zero width, swap, then widen the back.",
+    "reference": "MDN, Reduced motion setting"
+  },
+  {
+    "id": 111,
+    "name": "Collapsible section",
+    "category": "Modals, cards, accordions and transitions",
+    "use": "advanced settings.",
+    "prompt": "A Show more section that remembers its state and does not jump the page.",
+    "figma": "Variants with content hidden and shown in auto layout.",
+    "reference": "W3C ARIA patterns, Disclosure"
+  },
+  {
+    "id": 112,
+    "name": "Lightbox zoom",
+    "category": "Modals, cards, accordions and transitions",
+    "use": "product photos.",
+    "prompt": "Clicking a thumbnail zooms it into a lightbox with arrows, swipe, captions and Escape.",
+    "figma": "Smart animate a thumbnail to a large image on a dark overlay.",
+    "reference": "W3C ARIA patterns, Modal dialog"
+  },
+  {
+    "id": 113,
+    "name": "Context menu cascade",
+    "category": "Modals, cards, accordions and transitions",
+    "use": "desktop tools.",
+    "prompt": "A right-click menu with submenus that stay inside the screen and work with arrow keys.",
+    "figma": "Overlays that open second overlays on hover.",
+    "reference": "Apple HIG, Menus"
+  },
+  {
+    "id": 114,
+    "name": "Dropdown stagger",
+    "category": "Modals, cards, accordions and transitions",
+    "use": "navigation menus.",
+    "prompt": "Menu items fade down with a 30 ms stagger, finishing under 250 ms.",
+    "figma": "Items start offset and invisible, then arrive in sequence.",
+    "reference": "W3C ARIA patterns, Menu"
+  },
+  {
+    "id": 115,
+    "name": "Floating empty state",
+    "category": "Modals, cards, accordions and transitions",
+    "use": "empty lists.",
+    "prompt": "A gently bobbing illustration with one sentence and one button that fills the empty space.",
+    "figma": "Loop the illustration 8 px up and down.",
+    "reference": "NN/g, Empty states"
+  },
+  {
+    "id": 116,
+    "name": "404 character reaction",
+    "category": "Modals, cards, accordions and transitions",
+    "use": "error pages.",
+    "prompt": "A 404 page with an original character that looks toward the cursor, plus search and a Home button.",
+    "figma": "Character variants reacting on hover.",
+    "reference": "NN/g, Error-message guidelines"
+  },
+  {
+    "id": 117,
+    "name": "Coachmark pulse",
+    "category": "Modals, cards, accordions and transitions",
+    "use": "onboarding.",
+    "prompt": "A skippable three-step tour that spotlights real elements and never repeats once dismissed.",
+    "figma": "Dim overlay with a cut-out and a pulsing ring.",
+    "reference": "NN/g, Animation and motion in UX"
+  },
+  {
+    "id": 118,
+    "name": "Drawer slide-in",
+    "category": "Modals, cards, accordions and transitions",
+    "use": "menus and carts.",
+    "prompt": "A side drawer with backdrop, focus trap, swipe to close and a close button.",
+    "figma": "Open overlay with Move in from the side.",
+    "reference": "Material Design 3, Side sheets"
+  },
+  {
+    "id": 119,
+    "name": "Command palette",
+    "category": "Modals, cards, accordions and transitions",
+    "use": "power users.",
+    "prompt": "Ctrl or Command K opens a searchable palette with arrow navigation, recent items and a visible button for mobile.",
+    "figma": "Keyboard trigger opens a centred overlay.",
+    "reference": "W3C ARIA patterns, Combobox"
+  },
+  {
+    "id": 120,
+    "name": "Grid-to-list morph",
+    "category": "Modals, cards, accordions and transitions",
+    "use": "catalogues.",
+    "prompt": "A view toggle where items glide into their new positions and the choice is remembered.",
+    "figma": "Two layouts with identical layer names and Smart animate.",
+    "reference": "MDN, View Transition API"
+  },
+  {
+    "id": 121,
+    "name": "Confetti burst",
+    "category": "Delight, milestones and gamification",
+    "use": "a first sale or finished course.",
+    "prompt": "A one-second confetti burst on real success that never blocks clicks and is skipped for reduced motion.",
+    "figma": "Small shapes bunched in frame one, scattered and faded in frame two.",
+    "reference": "NN/g, Microinteractions"
+  },
+  {
+    "id": 122,
+    "name": "Streak flame",
+    "category": "Delight, milestones and gamification",
+    "use": "daily habits.",
+    "prompt": "A flame that ignites when today's goal is met, counted by the person's own time zone.",
+    "figma": "Grey flame variant to lit variant with a number increase.",
+    "reference": "NN/g, Microinteractions"
+  },
+  {
+    "id": 123,
+    "name": "Floating XP counter",
+    "category": "Delight, milestones and gamification",
+    "use": "learning apps.",
+    "prompt": "Points that float up and merge into the total, awarded once by the server.",
+    "figma": "A plus label rising and fading from the action.",
+    "reference": "NN/g, Microinteractions"
+  },
+  {
+    "id": 124,
+    "name": "Badge reveal",
+    "category": "Delight, milestones and gamification",
+    "use": "milestones.",
+    "prompt": "A level-up overlay revealing the badge with a shine, dismissible and viewable later.",
+    "figma": "Badge from 0 scale and rotated, springing into place.",
+    "reference": "NN/g, Animation and motion in UX"
+  },
+  {
+    "id": 125,
+    "name": "Strike-through check",
+    "category": "Delight, milestones and gamification",
+    "use": "to-do lists.",
+    "prompt": "Ticking a task draws a line through it, fades it and offers Undo before moving it down.",
+    "figma": "Widen a line across the text and fill the box.",
+    "reference": "NN/g, Microinteractions"
+  },
+  {
+    "id": 126,
+    "name": "Goal ring fill",
+    "category": "Delight, milestones and gamification",
+    "use": "fitness and savings.",
+    "prompt": "A ring that fills to the real value, handles over 100% and states the number in text.",
+    "figma": "Arc sweep variants, with a glow at 100%.",
+    "reference": "NN/g, Progress indicators"
+  },
+  {
+    "id": 127,
+    "name": "Easter egg tap",
+    "category": "Delight, milestones and gamification",
+    "use": "brand personality.",
+    "prompt": "Tapping the logo seven times triggers a harmless surprise that does not affect normal use.",
+    "figma": "A hidden multi-click path to a surprise frame.",
+    "reference": "Apple HIG, Gestures"
+  },
+  {
+    "id": 128,
+    "name": "Mascot expression shift",
+    "category": "Delight, milestones and gamification",
+    "use": "onboarding and errors.",
+    "prompt": "An original mascot whose face reflects the form state, never mocking the person for mistakes.",
+    "figma": "Mascot variants: happy, thinking, worried.",
+    "reference": "NN/g, Animation and motion in UX"
+  },
+  {
+    "id": 129,
+    "name": "Pull-to-reveal secret",
+    "category": "Delight, milestones and gamification",
+    "use": "playful extras.",
+    "prompt": "Pulling past the bottom reveals a bonus message, with nothing essential hidden there.",
+    "figma": "On drag past the end reveals a hidden layer.",
+    "reference": "Apple HIG, Gestures"
+  },
+  {
+    "id": 130,
+    "name": "Combo multiplier",
+    "category": "Delight, milestones and gamification",
+    "use": "games and quizzes.",
+    "prompt": "A multiplier that shakes harder as the combo grows and resets clearly, with no rapid flashing.",
+    "figma": "x2, x3, x4 variants growing and glowing.",
+    "reference": "NN/g, Microinteractions"
+  },
+  {
+    "id": 131,
+    "name": "Daily gift box",
+    "category": "Delight, milestones and gamification",
+    "use": "rewards.",
+    "prompt": "A gift box that opens once a day, shows odds if rewards are random and cannot be reclaimed by refreshing.",
+    "figma": "Box wiggle, lid lift and reward reveal frames.",
+    "reference": "NN/g, Animation and motion in UX"
+  },
+  {
+    "id": 132,
+    "name": "Caught-up stamp",
+    "category": "Delight, milestones and gamification",
+    "use": "healthy feeds.",
+    "prompt": "A You're all caught up stamp at the real end of new content.",
+    "figma": "A stamp scaling down into place.",
+    "reference": "NN/g, Empty states"
+  },
+  {
+    "id": 133,
+    "name": "Light tap haptic",
+    "category": "Haptics, sound and multimodal feedback",
+    "use": "picking an option.",
+    "prompt": "A light selection haptic in my native app on each picker change, silent where unsupported.",
+    "figma": "Label the selection moment \"light haptic\".",
+    "reference": "Apple HIG, Playing haptics"
+  },
+  {
+    "id": 134,
+    "name": "Medium impact haptic",
+    "category": "Haptics, sound and multimodal feedback",
+    "use": "toggles and snaps.",
+    "prompt": "A medium haptic when the toggle or sheet snaps, respecting system settings.",
+    "figma": "Annotate the frame where the snap lands.",
+    "reference": "Apple HIG, Playing haptics"
+  },
+  {
+    "id": 135,
+    "name": "Heavy impact haptic",
+    "category": "Haptics, sound and multimodal feedback",
+    "use": "major or blocked actions.",
+    "prompt": "A heavy haptic only for destructive or major actions, always with visible feedback.",
+    "figma": "Annotate and pair with a visible shake.",
+    "reference": "Apple HIG, Playing haptics"
+  },
+  {
+    "id": 136,
+    "name": "Success, warning and error patterns",
+    "category": "Haptics, sound and multimodal feedback",
+    "use": "outcomes.",
+    "prompt": "Use the phone's standard success, warning and error haptics, matched to on-screen messages.",
+    "figma": "Three annotated result frames.",
+    "reference": "Apple HIG, Playing haptics"
+  },
+  {
+    "id": 137,
+    "name": "Key and dial clicks",
+    "category": "Haptics, sound and multimodal feedback",
+    "use": "keypads and dials.",
+    "prompt": "A soft click per key, off by default, with a mute setting and no lag on fast typing.",
+    "figma": "Add a very short video layer with audio to the pressed frame.",
+    "reference": "Apple HIG, Accessibility"
+  },
+  {
+    "id": 138,
+    "name": "Notification chime",
+    "category": "Haptics, sound and multimodal feedback",
+    "use": "new messages.",
+    "prompt": "A short original chime, grouped for bursts, respecting mute and only after permission or interaction.",
+    "figma": "A toast frame with an audio clip.",
+    "reference": "Apple HIG, Accessibility"
+  },
+  {
+    "id": 139,
+    "name": "Snap or lock-in sound",
+    "category": "Haptics, sound and multimodal feedback",
+    "use": "drag and drop.",
+    "prompt": "A quiet snap when an item locks into a valid slot, never on a failed drop.",
+    "figma": "Attach to the dropped state.",
+    "reference": "Apple HIG, Accessibility"
+  },
+  {
+    "id": 140,
+    "name": "Trash whoosh",
+    "category": "Haptics, sound and multimodal feedback",
+    "use": "deleting.",
+    "prompt": "The item flies into the bin with a soft whoosh and an Undo option.",
+    "figma": "Item shrinks into a bin, with audio.",
+    "reference": "Apple HIG, Feedback"
+  },
+  {
+    "id": 141,
+    "name": "Camera shutter and flash",
+    "category": "Haptics, sound and multimodal feedback",
+    "use": "camera and photo booth apps.",
+    "prompt": "One screen flash and shutter sound on capture, following local phone rules and offering a no-flash option.",
+    "figma": "A white frame for 100 ms, then the photo thumbnail.",
+    "reference": "Apple HIG, Feedback"
+  },
+  {
+    "id": 142,
+    "name": "Alarm ring and snooze",
+    "category": "Haptics, sound and multimodal feedback",
+    "use": "timers and reminders.",
+    "prompt": "A timer alert with large Snooze and Stop buttons that works when the app is in the background, using proper notifications.",
+    "figma": "Pulsing ring screen with Snooze and Stop.",
+    "reference": "Apple HIG, Playing haptics"
+  },
+  {
+    "id": 143,
+    "name": "Mic surge",
+    "category": "Haptics, sound and multimodal feedback",
+    "use": "speech to text.",
+    "prompt": "A halo that grows with voice volume while words appear live and can be edited.",
+    "figma": "Mic halo variants in three sizes, looped.",
+    "reference": "Apple HIG, Feedback"
+  },
+  {
+    "id": 144,
+    "name": "Directional audio cue",
+    "category": "Haptics, sound and multimodal feedback",
+    "use": "games, navigation and spatial apps.",
+    "prompt": "Pan a short cue left or right to match the on-screen source, with a visual arrow for people not using headphones.",
+    "figma": "Cannot position sound. Annotate the direction on the frame.",
+    "reference": "Apple HIG, Accessibility"
+  },
+  {
+    "id": 145,
+    "name": "Chart line draw-in",
+    "category": "Data viz, media and real-time feeds",
+    "use": "dashboards.",
+    "prompt": "The line draws left to right once in 800 ms, with the values also available as a table.",
+    "figma": "Widen a clipping frame to reveal the line.",
+    "reference": "NN/g, Animation and motion in UX"
+  },
+  {
+    "id": 146,
+    "name": "Bar grow",
+    "category": "Data viz, media and real-time feeds",
+    "use": "comparisons.",
+    "prompt": "Bars grow from a zero baseline with a slight stagger and handle negative values.",
+    "figma": "Bars from near zero height to final, anchored at the bottom.",
+    "reference": "NN/g, Animation and motion in UX"
+  },
+  {
+    "id": 147,
+    "name": "Crosshair readout",
+    "category": "Data viz, media and real-time feeds",
+    "use": "price charts.",
+    "prompt": "A crosshair that snaps to the nearest data point on hover or touch drag and shows exact value and date.",
+    "figma": "Variants with the guide line at several points.",
+    "reference": "W3C, Content on hover or focus"
+  },
+  {
+    "id": 148,
+    "name": "Odometer counter",
+    "category": "Data viz, media and real-time feeds",
+    "use": "balances and metrics.",
+    "prompt": "Digits roll to the new value, keep equal width, use the right currency format and show the exact figure immediately to screen readers.",
+    "figma": "Digit columns in clipped frames that slide.",
+    "reference": "NN/g, Animation and motion in UX"
+  },
+  {
+    "id": 149,
+    "name": "Sparkline update",
+    "category": "Data viz, media and real-time feeds",
+    "use": "crypto and stock lists.",
+    "prompt": "Tiny charts that slide in new points with an arrow for direction, throttled for fast feeds and marked when data is stale.",
+    "figma": "Two line variants with a brief up or down tint.",
+    "reference": "NN/g, Visibility of system status"
+  },
+  {
+    "id": 150,
+    "name": "New posts pill",
+    "category": "Data viz, media and real-time feeds",
+    "use": "feeds.",
+    "prompt": "Show a New posts pill instead of shifting what someone is reading.",
+    "figma": "Pill drops from the top; click scrolls up.",
+    "reference": "W3C ARIA patterns, Feed"
+  },
+  {
+    "id": 151,
+    "name": "Playhead scrub",
+    "category": "Data viz, media and real-time feeds",
+    "use": "audio and video.",
+    "prompt": "A draggable playhead with a larger active handle, time readout and keyboard seeking.",
+    "figma": "On drag the playhead between positions.",
+    "reference": "W3C ARIA patterns, Slider"
+  },
+  {
+    "id": 152,
+    "name": "Volume and mute",
+    "category": "Data viz, media and real-time feeds",
+    "use": "players.",
+    "prompt": "A volume bar with mute that restores the previous level.",
+    "figma": "Speaker icon variants for muted, low and high.",
+    "reference": "W3C ARIA patterns, Slider"
+  },
+  {
+    "id": 153,
+    "name": "Playback speed pill",
+    "category": "Data viz, media and real-time feeds",
+    "use": "courses and podcasts.",
+    "prompt": "A pill cycling 1x, 1.5x and 2x, remembered per person.",
+    "figma": "Three variants cycling on click.",
+    "reference": "Apple HIG, Feedback"
+  },
+  {
+    "id": 154,
+    "name": "Picture-in-picture dock",
+    "category": "Data viz, media and real-time feeds",
+    "use": "watching while browsing.",
+    "prompt": "A mini player that can be dragged and snaps to corners, avoids navigation bars and has close and expand buttons.",
+    "figma": "Small video that moves to each corner with On drag.",
+    "reference": "MDN, Picture-in-Picture API"
+  },
+  {
+    "id": 155,
+    "name": "Live presence avatars",
+    "category": "Data viz, media and real-time feeds",
+    "use": "collaboration tools.",
+    "prompt": "Show who is here and their cursors in real time, remove people who disconnect and do not reveal private users.",
+    "figma": "Stacked avatars and a labelled cursor moving between frames.",
+    "reference": "NN/g, Visibility of system status"
+  }
+]
