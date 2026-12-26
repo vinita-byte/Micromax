@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { render } from './server.js'
+import { render } from './render.js'
 import items from './library.json' with { type: 'json' }
 
 const host = 'https://micromax.example'
@@ -74,4 +74,20 @@ test('Pages build serves all links from a repository subpath', async (t) => {
   for (const item of readFileSync(output + '/llms.txt', 'utf8').matchAll(/\]\((https:\/\/[^)]+)\)/g)) {
     assert.ok(locations.includes(item[1]))
   }
+})
+
+test('Vercel serves the static site at the production domain root', async (t) => {
+  const { execFileSync } = await import('node:child_process')
+  const { existsSync, readFileSync, mkdtempSync, rmSync } = await import('node:fs')
+  const output = mkdtempSync('.test-site-')
+  t.after(() => rmSync(output, { recursive: true }))
+  const domain = 'micromax.vercel.app'
+  execFileSync(process.execPath, ['build.js'], {
+    env: { ...process.env, SITE_URL: '', VERCEL: '1', VERCEL_PROJECT_PRODUCTION_URL: domain, BUILD_DIR: output },
+  })
+  const home = readFileSync(output + '/index.html', 'utf8')
+  assert.ok(home.includes('rel="canonical" href="https://' + domain + '/"'))
+  assert.ok(home.includes('src="/app.js"'))
+  assert.ok(existsSync(output + '/interactions/heart-pop-like-burst/index.html'))
+  assert.ok(readFileSync(output + '/robots.txt', 'utf8').includes('https://' + domain + '/sitemap.xml'))
 })

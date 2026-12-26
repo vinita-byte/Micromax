@@ -2,11 +2,10 @@
   "name": "micromax",
   "version": "1.0.0",
   "description": "MicroMax interactive micro-interaction gallery and prompt library",
-  "main": "server.js",
   "scripts": {
     "test": "node --test test.js",
-    "start": "node server.js",
-    "dev": "node server.js",
+    "start": "node local.js",
+    "dev": "node local.js",
     "build": "node build.js"
   },
   "keywords": [],

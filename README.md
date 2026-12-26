@@ -4,7 +4,7 @@
 
 Try a ripple, drag a bottom sheet, or see how a submit button changes while a request is in progress. Choose your accent color, adjust the prompt to fit your project, and copy it into your coding agent.
 
-[Browse the prompt library](library.json) · [Run locally](#run-locally) · [Deploy to GitHub Pages](#deploy-to-github-pages)
+[**Try MicroMax**](https://micromax.vercel.app/) · [GitHub Pages mirror](https://vinita-byte.github.io/Micromax/) · [Browse prompts](library.json) · [Run locally](#run-locally)
 
 ![MicroMax gallery showing a heart burst, ripple effect and press-down button, with color, bookmark and copy controls](docs/micromax-gallery.png)
 
@@ -58,6 +58,10 @@ MicroMax uses HTML, CSS, and vanilla JavaScript. The Node.js server renders the 
 - **Device feedback.** Sound effects start after the visitor enables sound. Haptics depend on device support. Voice meters request microphone access on activation and process levels locally. The editable captions use sample text.
 - **Sample state.** Camera capture, server responses, rewards, media playback, and live presence are simulations. Connect production components to your own APIs and test failure states.
 
+## Deploy to Vercel
+
+The [Vercel configuration](vercel.json) runs `npm run build` and serves the generated `dist/` directory as a static site. The local Node server is only for development and standalone Node hosting. On Vercel, the build uses the project production domain for canonical links and the sitemap. Set `SITE_URL` to override it with a custom HTTPS domain.
+
 ## Deploy to GitHub Pages
 
 1. In [Settings → Pages](https://github.com/vinita-byte/Micromax/settings/pages), choose **GitHub Actions** as the publishing source.
@@ -86,7 +90,7 @@ The build publishes `sitemap.xml`, `robots.txt`, `llms.txt`, and `LLMs.txt`. Sea
 | [public/demos.js](public/demos.js) | Interactive examples keyed by number |
 | [public/app.js](public/app.js) | Search, bookmarks, customization, and policy dialogs |
 | [public/style.css](public/style.css) and [public/demo.css](public/demo.css) | Layout, themes, and motion |
-| [server.js](server.js) and [build.js](build.js) | Node server, static pages, and discovery files |
+| [local.js](local.js), [render.js](render.js), and [build.js](build.js) | Node server, static pages, and discovery files |
 | [test.js](test.js) | Catalog, metadata, link, and subpath checks |
 
 ## Credits

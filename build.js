@@ -1,9 +1,11 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
-import { render, paths, assets } from './server.js'
+import { render, paths, assets } from './render.js'
 
 // GitHub Pages serves a project at /repo-name/ unless a custom domain is configured.
-const site = new URL(process.env.SITE_URL || 'http://localhost:4173/')
+const productionDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL || 'micromax.vercel.app'
+const fallback = process.env.VERCEL ? 'https://' + productionDomain : 'http://localhost:4173/'
+const site = new URL(process.env.SITE_URL || fallback)
 if (
   !['https:', 'http:'].includes(site.protocol) ||
   site.username ||
